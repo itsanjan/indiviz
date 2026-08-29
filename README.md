@@ -4,17 +4,21 @@ Indiviz is an industrial visualization platform. It helps teams see,
 understand, and act on industrial data — from plant operations to process
 and equipment views.
 
-v1 has two pillars:
+Two pillars, plus a v2 3D view:
 
 - **Dashboards** — configurable widgets (charts, gauges, KPI tiles) bound to
   live and historical tag data.
 - **Process views** — visual diagrams of plant/equipment with live tag
-  values overlaid. Two authoring modes are supported: a built-in canvas
-  editor (drag/drop shapes), and static SVG/image import with a tag-binding
-  marker overlay.
+  values overlaid. Three authoring modes are supported: a built-in canvas
+  editor (drag/drop shapes), static SVG/image import with a tag-binding
+  marker overlay, and (v2) a 3D scene where devices are rendered as
+  procedurally generated Gaussian splats whose color/glow track live tag
+  values in real time.
+- **3D View** — a dedicated top-level page listing the Gaussian-splat scenes
+  from Process Views, for quickly jumping into the 3D live view.
 
-No authentication in v1 (single-user, local-dev tool). Everything runs
-locally via Docker Compose. Every component is open source.
+No authentication (single-user, local-dev tool). Everything runs locally via
+Docker Compose. Every component is open source.
 
 ## Architecture
 
@@ -35,12 +39,13 @@ widgets and process-view overlays update live.
 
 - **Backend**: FastAPI, SQLAlchemy 2 (async) + Alembic, asyncpg,
   [`asyncua`](https://github.com/FreeOpcUa/opcua-asyncio) (OPC-UA client),
-  `asyncio-mqtt` (MQTT client)
+  [`aiomqtt`](https://github.com/empicano/aiomqtt) (MQTT client)
 - **Database**: PostgreSQL + [TimescaleDB](https://www.timescale.com/)
   (hypertable for time-series readings)
 - **Frontend**: React, Vite, TypeScript, [ECharts](https://echarts.apache.org/)
   (charts/gauges), [React Flow](https://reactflow.dev/) (canvas diagram
-  editor), TanStack Query, Zustand
+  editor), [three.js](https://threejs.org/) (procedural Gaussian-splat 3D
+  view), TanStack Query, Zustand
 - **Simulators** (for demoing real protocols without hardware): a small
   `asyncua`-based OPC-UA server and an MQTT publisher script, plus an
   [Eclipse Mosquitto](https://mosquitto.org/) broker

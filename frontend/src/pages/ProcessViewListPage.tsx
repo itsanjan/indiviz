@@ -19,7 +19,8 @@ export default function ProcessViewListPage() {
           createDiagram.mutate({
             name,
             mode,
-            canvas_data: mode === "canvas" ? { nodes: [], edges: [] } : { markers: [] },
+            canvas_data:
+              mode === "canvas" ? { nodes: [], edges: [] } : mode === "splat" ? { devices: [] } : { markers: [] },
           });
           setName("");
         }}
@@ -29,6 +30,7 @@ export default function ProcessViewListPage() {
         <select value={mode} onChange={(e) => setMode(e.target.value as DiagramMode)}>
           <option value="canvas">Canvas editor</option>
           <option value="imported">Imported image</option>
+          <option value="splat">3D (Gaussian splat)</option>
         </select>
         <button type="submit">Create</button>
       </form>

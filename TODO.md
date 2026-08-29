@@ -114,3 +114,40 @@ All of the above has been verified true via a real `docker compose up --build`
 run, direct API/WebSocket checks, and clicking through the actual frontend in
 a browser (dashboards, both process-view diagram modes, and the full
 create-asset → create-tag → add-widget flow, all confirmed live-updating).
+
+## v2 — 3D Gaussian-splat device view
+
+Adds a third process-view mode: devices rendered as procedurally generated
+Gaussian splats (synthetic point clouds — no photogrammetry/capture pipeline
+involved) whose color and glow track each device's live tag value in real
+time. Baseline tag was `v0.0.1`.
+
+- [x] `DiagramMode` gains a `splat` value (model, schema, Postgres enum
+      migration `0002_splat_diagram_mode.py`)
+- [x] `splatGenerator.ts` — deterministic procedural point-cloud generator
+      per device type (tank/pump/pipe/box), no external assets
+- [x] `GaussianSplatScene.tsx` — Three.js (`three`, MIT-licensed) renderer:
+      custom GLSL shader for soft radial-gaussian point sprites, orbit/zoom
+      camera, per-device glow uniform driven by normalized live tag value
+      (cool → hot color ramp), floating HTML labels re-projected from 3D
+      each frame showing value + unit + source badge
+- [x] `SplatDiagramView.tsx` — editing mode (add device, bind tag) + live
+      view, following the same binding/tag pattern as canvas/imported modes
+- [x] Wired into `ProcessViewPage` (third mode branch) and
+      `ProcessViewListPage` (mode dropdown option)
+- [x] New top-level **3D View** nav entry + `SplatViewListPage.tsx` listing
+      splat-mode diagrams specifically
+- [x] Seed data: one demo splat diagram ("Pump Skid (3D splat)") binding
+      the existing Pump 101 / Tank 12 / Feed Line tags
+- [x] Backend tests still pass (5/5); frontend `tsc -b && vite build` and
+      `vitest run` both clean
+- [x] Verified live in the running Docker stack via browser: color/glow
+      shifts in real time as tag values change (Tank 12 went green→red as
+      its live reading crossed the normalization range), orbit drag works,
+      floating labels track the rotated camera correctly, zero console
+      errors
+
+Known limitation: normalization for glow falls back to an assumed 0–100
+range when a tag's `source_config` has no explicit `min`/`max` (only the
+seeded `mock` tag sets one) — fine for the demo, worth surfacing as a
+per-tag setting if this becomes a real feature rather than a v2 showcase.

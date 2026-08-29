@@ -1,7 +1,7 @@
 export type DataType = "float" | "int" | "bool" | "string";
 export type SourceType = "mock" | "opcua" | "mqtt";
 export type WidgetType = "chart" | "gauge" | "kpi";
-export type DiagramMode = "canvas" | "imported";
+export type DiagramMode = "canvas" | "imported" | "splat";
 
 export interface Asset {
   id: string;

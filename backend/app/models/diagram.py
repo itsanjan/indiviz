@@ -11,6 +11,7 @@ from app.types import GUID, JSONType
 class DiagramMode(str, enum.Enum):
     canvas = "canvas"
     imported = "imported"
+    splat = "splat"
 
 
 class Diagram(Base):

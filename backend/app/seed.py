@@ -1,5 +1,6 @@
 """Populates the database with demo data on first run: assets/tags covering
-all three source types, one dashboard, and one diagram of each mode.
+all three source types, one dashboard, and one diagram of each mode
+(canvas, imported, splat).
 
 Run with: python -m app.seed
 Safe to run multiple times — it's a no-op if any assets already exist.
@@ -112,13 +113,28 @@ async def seed() -> None:
             background_asset_url=None,
             canvas_data={"markers": [{"id": "pressure-marker", "x": 220, "y": 140}]},
         )
-        session.add_all([canvas_diagram, imported_diagram])
+        splat_diagram = Diagram(
+            id=uuid.uuid4(),
+            name="Pump Skid (3D splat)",
+            mode=DiagramMode.splat,
+            canvas_data={
+                "devices": [
+                    {"id": "splat-pump", "type": "pump", "label": "Pump 101", "position": [-2.2, 0, 0], "color": "#3b82f6"},
+                    {"id": "splat-tank", "type": "tank", "label": "Tank 12", "position": [0, 0, 0], "color": "#22c55e"},
+                    {"id": "splat-line", "type": "pipe", "label": "Feed Line", "position": [2.2, 0, 0], "color": "#f59e0b"},
+                ]
+            },
+        )
+        session.add_all([canvas_diagram, imported_diagram, splat_diagram])
 
         session.add_all(
             [
                 DiagramBinding(id=uuid.uuid4(), diagram_id=canvas_diagram.id, shape_id="pump-shape", tag_id=mock_tag.id),
                 DiagramBinding(id=uuid.uuid4(), diagram_id=canvas_diagram.id, shape_id="tank-shape", tag_id=opcua_tag.id),
                 DiagramBinding(id=uuid.uuid4(), diagram_id=imported_diagram.id, shape_id="pressure-marker", tag_id=mqtt_tag.id),
+                DiagramBinding(id=uuid.uuid4(), diagram_id=splat_diagram.id, shape_id="splat-pump", tag_id=mock_tag.id),
+                DiagramBinding(id=uuid.uuid4(), diagram_id=splat_diagram.id, shape_id="splat-tank", tag_id=opcua_tag.id),
+                DiagramBinding(id=uuid.uuid4(), diagram_id=splat_diagram.id, shape_id="splat-line", tag_id=mqtt_tag.id),
             ]
         )
 

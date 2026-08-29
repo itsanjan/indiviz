@@ -6,6 +6,7 @@ import "./Layout.css";
 const links = [
   { to: "/", label: "Dashboards", end: true },
   { to: "/process-views", label: "Process Views" },
+  { to: "/3d-view", label: "3D View" },
   { to: "/assets", label: "Assets & Tags" },
 ];
 
@@ -56,7 +57,7 @@ export default function Layout() {
             <span className={`status-dot ${checked ? (connected ? "connected" : "disconnected") : "pending"}`} />
             {checked ? (connected ? "Backend connected" : "Backend unreachable") : "Checking backend…"}
           </div>
-          <div className="version-row">Indiviz v1.0 &middot; {RUN_MODE}</div>
+          <div className="version-row">Indiviz v2.0 &middot; {RUN_MODE}</div>
         </div>
       </aside>
       <main className="content">
