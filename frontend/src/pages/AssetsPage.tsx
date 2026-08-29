@@ -102,7 +102,7 @@ export default function AssetsPage() {
         <ul className="list">
           {assets?.map((a) => (
             <li key={a.id}>
-              {a.name} <span style={{ color: "#8b93a3" }}>({a.type})</span>
+              {a.name} <span style={{ color: "#71717a" }}>({a.type})</span>
             </li>
           ))}
         </ul>

@@ -6,7 +6,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 
 from app.config import settings
-from app.routers import assets, dashboards, diagrams, readings, tags, uploads, ws
+from app.routers import admin, assets, dashboards, diagrams, readings, tags, uploads, ws
 from app.services.manager import data_source_manager
 
 logging.basicConfig(level=logging.INFO)
@@ -36,6 +36,7 @@ app.include_router(dashboards.router)
 app.include_router(diagrams.router)
 app.include_router(uploads.router)
 app.include_router(ws.router)
+app.include_router(admin.router)
 
 app.mount("/uploads", StaticFiles(directory=settings.upload_dir, check_dir=False), name="uploads")
 

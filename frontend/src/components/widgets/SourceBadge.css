@@ -1,0 +1,40 @@
+.source-badge {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: #71717a;
+  background: #f4f4f5;
+  border: 1px solid #a1a1aa;
+  border-radius: 999px;
+  padding: 0.15rem 0.55rem;
+  cursor: default;
+  width: fit-content;
+}
+
+.source-badge--corner {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+}
+
+.source-badge--inline {
+  background: #ffffff;
+}
+
+.source-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.source-dot.live {
+  background: #3ecf8e;
+}
+
+.source-dot.waiting {
+  background: #5c6373;
+}

@@ -16,6 +16,7 @@ import {
   useUpdateDiagram,
 } from "../api/hooks";
 import { useLiveTags } from "../hooks/useLiveTags";
+import SourceBadge from "../components/widgets/SourceBadge";
 import type { Diagram, DiagramBinding } from "../api/types";
 
 interface CanvasNode {
@@ -53,21 +54,23 @@ export default function CanvasDiagramView({ diagram, editing }: { diagram: Diagr
   const flowNodes: Node[] = localNodes.map((n) => {
     const tagId = boundTagId(n.id);
     const reading = tagId ? live[tagId] : undefined;
+    const tag = tags?.find((t) => t.id === tagId);
     return {
       id: n.id,
       position: { x: n.x, y: n.y },
       data: {
         label: (
-          <div>
+          <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 4 }}>
             <div>{n.label}</div>
-            {reading && <div style={{ fontSize: 11, color: "#5b8def" }}>{reading.value.toFixed(2)}</div>}
+            {reading && <div style={{ fontSize: 11, color: "#3b5b8c" }}>{reading.value.toFixed(2)}</div>}
+            <SourceBadge sourceType={tag?.source_type} isLive={!!reading} variant="inline" />
           </div>
         ),
       },
       style: {
-        background: selectedShape === n.id ? "#2a3550" : "#1c2028",
-        color: "#e6e8eb",
-        border: "1px solid #333a47",
+        background: selectedShape === n.id ? "#eef2f6" : "#ffffff",
+        color: "#27272a",
+        border: "1px solid #a1a1aa",
         borderRadius: n.type === "circle" ? 999 : 8,
         padding: 10,
       },
@@ -123,7 +126,7 @@ export default function CanvasDiagramView({ diagram, editing }: { diagram: Diagr
           )}
         </div>
       )}
-      <div style={{ height: 480, background: "#0f1115", border: "1px solid #262a33", borderRadius: 8 }}>
+      <div style={{ height: 480, background: "#f4f4f5", border: "1px solid #d4d4d8", borderRadius: 8 }}>
         <ReactFlow
           nodes={flowNodes}
           edges={flowEdges}

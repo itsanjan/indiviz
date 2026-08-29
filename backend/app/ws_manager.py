@@ -30,6 +30,12 @@ class WebSocketManager:
         if ws in self._connections:
             self._connections[ws].difference_update(tag_ids)
 
+    def connection_count(self) -> int:
+        return len(self._connections)
+
+    def subscription_count(self, tag_id: uuid.UUID) -> int:
+        return sum(1 for tag_ids in self._connections.values() if tag_id in tag_ids)
+
     async def broadcast(self, reading: ReadingLive) -> None:
         payload = reading.model_dump(mode="json")
         stale: list[WebSocket] = []

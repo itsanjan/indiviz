@@ -18,11 +18,11 @@ export default function ChartWidget({ tagId, title }: { tagId: string; title: st
 
   const option = {
     backgroundColor: "transparent",
-    title: { text: title, textStyle: { color: "#e6e8eb", fontSize: 13 } },
+    title: { text: title, textStyle: { color: "#27272a", fontSize: 13 } },
     grid: { left: 40, right: 16, top: 40, bottom: 24 },
-    xAxis: { type: "time", axisLabel: { color: "#8b93a3" } },
-    yAxis: { type: "value", axisLabel: { color: "#8b93a3" } },
-    series: [{ type: "line", showSymbol: false, data: points, color: "#5b8def" }],
+    xAxis: { type: "time", axisLabel: { color: "#71717a" } },
+    yAxis: { type: "value", axisLabel: { color: "#71717a" } },
+    series: [{ type: "line", showSymbol: false, data: points, color: "#3b5b8c" }],
   };
 
   return <ReactECharts option={option} style={{ height: 220 }} />;

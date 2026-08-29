@@ -2,10 +2,12 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { api } from "./client";
 import type {
   Asset,
+  CommunicationStats,
   Dashboard,
   Diagram,
   DiagramBinding,
   Reading,
+  SystemStats,
   Tag,
   Widget,
 } from "./types";
@@ -138,5 +140,21 @@ export function useCreateDiagramBinding(diagramId: string) {
     mutationFn: (payload: { shape_id: string; tag_id: string }) =>
       api.post<DiagramBinding>(`/api/diagrams/${diagramId}/bindings`, payload),
     onSuccess: () => qc.invalidateQueries({ queryKey: ["diagram-bindings", diagramId] }),
+  });
+}
+
+export function useSystemStats() {
+  return useQuery({
+    queryKey: ["admin", "system"],
+    queryFn: () => api.get<SystemStats>("/api/admin/system"),
+    refetchInterval: 3000,
+  });
+}
+
+export function useCommunicationStats() {
+  return useQuery({
+    queryKey: ["admin", "sources"],
+    queryFn: () => api.get<CommunicationStats>("/api/admin/sources"),
+    refetchInterval: 3000,
   });
 }

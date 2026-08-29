@@ -17,7 +17,7 @@ export default function GaugeWidget({
 
   const option = {
     backgroundColor: "transparent",
-    title: { text: title, top: 0, left: "center", textStyle: { color: "#e6e8eb", fontSize: 13 } },
+    title: { text: title, top: 0, left: "center", textStyle: { color: "#27272a", fontSize: 13 } },
     series: [
       {
         type: "gauge",
@@ -25,9 +25,9 @@ export default function GaugeWidget({
         max,
         progress: { show: true, width: 12 },
         axisLine: { lineStyle: { width: 12 } },
-        axisLabel: { color: "#8b93a3" },
+        axisLabel: { color: "#71717a" },
         pointer: { show: true },
-        detail: { valueAnimation: true, color: "#e6e8eb", fontSize: 20 },
+        detail: { valueAnimation: true, color: "#27272a", fontSize: 20 },
         data: [{ value: Number(value.toFixed(2)) }],
       },
     ],

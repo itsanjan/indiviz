@@ -9,6 +9,7 @@ from app.models.tag import SourceType, Tag
 from app.services.mock_source import run_mock_source
 from app.services.mqtt_source import run_mqtt_source
 from app.services.opcua_source import run_opcua_source
+from app.services.stats import source_stats
 
 logger = logging.getLogger(__name__)
 
@@ -28,6 +29,7 @@ class DataSourceManager:
     async def start_tag(self, tag: Tag) -> None:
         await self.stop_tag(tag.id)
         runner = _RUNNERS[SourceType(tag.source_type)]
+        source_stats.mark_started(tag.id)
         self._tasks[tag.id] = asyncio.create_task(self._run_safely(tag, runner))
 
     async def _run_safely(self, tag: Tag, runner) -> None:
@@ -35,8 +37,9 @@ class DataSourceManager:
             await runner(tag)
         except asyncio.CancelledError:
             raise
-        except Exception:
+        except Exception as exc:
             logger.exception("Data source task for tag %s crashed", tag.id)
+            source_stats.mark_error(tag.id, str(exc))
 
     async def stop_tag(self, tag_id: uuid.UUID) -> None:
         task = self._tasks.pop(tag_id, None)
@@ -46,6 +49,7 @@ class DataSourceManager:
                 await task
             except (asyncio.CancelledError, Exception):
                 pass
+            source_stats.mark_stopped(tag_id)
 
     async def restart_tag(self, tag: Tag) -> None:
         await self.start_tag(tag)

@@ -9,17 +9,17 @@
 
 .kpi-title {
   font-size: 0.85rem;
-  color: #8b93a3;
+  color: #71717a;
 }
 
 .kpi-value {
   font-size: 2.5rem;
   font-weight: 700;
-  color: #e6e8eb;
+  color: #27272a;
 }
 
 .kpi-unit {
   font-size: 1rem;
-  color: #8b93a3;
+  color: #71717a;
   margin-left: 0.35rem;
 }

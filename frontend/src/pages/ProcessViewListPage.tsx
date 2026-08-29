@@ -38,7 +38,7 @@ export default function ProcessViewListPage() {
         {diagrams?.map((d) => (
           <li key={d.id}>
             <Link to={`/process-views/${d.id}`}>
-              {d.name} <span style={{ color: "#8b93a3" }}>({d.mode})</span>
+              {d.name} <span style={{ color: "#71717a" }}>({d.mode})</span>
             </Link>
           </li>
         ))}

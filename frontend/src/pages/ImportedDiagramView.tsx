@@ -7,6 +7,7 @@ import {
   useUpdateDiagram,
 } from "../api/hooks";
 import { useLiveTags } from "../hooks/useLiveTags";
+import SourceBadge from "../components/widgets/SourceBadge";
 import type { Diagram, DiagramBinding } from "../api/types";
 
 interface Marker {
@@ -59,7 +60,7 @@ export default function ImportedDiagramView({ diagram, editing }: { diagram: Dia
             accept="image/svg+xml,image/png,image/jpeg"
             onChange={(e) => e.target.files?.[0] && handleUpload(e.target.files[0])}
           />
-          <span style={{ color: "#8b93a3", fontSize: 13 }}>Click the image to place a tag marker</span>
+          <span style={{ color: "#71717a", fontSize: 13 }}>Click the image to place a tag marker</span>
           <button onClick={save}>Save markers</button>
           {selectedMarker && (
             <select
@@ -87,18 +88,19 @@ export default function ImportedDiagramView({ diagram, editing }: { diagram: Dia
         style={{
           position: "relative",
           minHeight: 480,
-          background: diagram.background_asset_url ? `#0f1115 url(${API_BASE}${diagram.background_asset_url}) no-repeat center / contain` : "#0f1115",
-          border: "1px solid #262a33",
+          background: diagram.background_asset_url ? `#f4f4f5 url(${API_BASE}${diagram.background_asset_url}) no-repeat center / contain` : "#f4f4f5",
+          border: "1px solid #d4d4d8",
           borderRadius: 8,
           cursor: editing ? "crosshair" : "default",
         }}
       >
         {!diagram.background_asset_url && (
-          <div style={{ padding: "2rem", color: "#8b93a3" }}>Upload a diagram image to get started.</div>
+          <div style={{ padding: "2rem", color: "#71717a" }}>Upload a diagram image to get started.</div>
         )}
         {markers.map((m) => {
           const tagId = boundTagId(m.id);
           const reading = tagId ? live[tagId] : undefined;
+          const tag = tags?.find((t) => t.id === tagId);
           return (
             <div
               key={m.id}
@@ -111,17 +113,30 @@ export default function ImportedDiagramView({ diagram, editing }: { diagram: Dia
                 left: m.x,
                 top: m.y,
                 transform: "translate(-50%, -50%)",
-                background: selectedMarker === m.id ? "#2a3550" : "#1c2028",
-                border: "2px solid #5b8def",
+                background: selectedMarker === m.id ? "#eef2f6" : "#ffffff",
+                border: "2px solid #3b5b8c",
                 borderRadius: "50%",
                 width: 14,
                 height: 14,
               }}
-              title={tags?.find((t) => t.id === tagId)?.name}
+              title={tag?.name}
             >
-              {reading && (
-                <div style={{ position: "absolute", top: 16, left: "50%", transform: "translateX(-50%)", fontSize: 11, color: "#5b8def", whiteSpace: "nowrap" }}>
-                  {reading.value.toFixed(2)}
+              {tagId && (
+                <div
+                  style={{
+                    position: "absolute",
+                    top: 16,
+                    left: "50%",
+                    transform: "translateX(-50%)",
+                    display: "flex",
+                    flexDirection: "column",
+                    alignItems: "center",
+                    gap: 2,
+                    whiteSpace: "nowrap",
+                  }}
+                >
+                  {reading && <div style={{ fontSize: 11, color: "#3b5b8c" }}>{reading.value.toFixed(2)}</div>}
+                  <SourceBadge sourceType={tag?.source_type} isLive={!!reading} variant="inline" />
                 </div>
               )}
             </div>

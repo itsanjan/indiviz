@@ -1,12 +1,12 @@
 :root {
-  color-scheme: dark;
+  color-scheme: light;
   font: 15px/1.5 system-ui, "Segoe UI", Roboto, sans-serif;
 }
 
 body {
   margin: 0;
-  background: #0f1115;
-  color: #e6e8eb;
+  background: #f4f4f5;
+  color: #27272a;
 }
 
 #root {
@@ -24,16 +24,16 @@ h2 {
 }
 
 a {
-  color: #5b8def;
+  color: #3b5b8c;
 }
 
 input,
 select,
 button {
   font: inherit;
-  background: #1c2028;
-  color: #e6e8eb;
-  border: 1px solid #333a47;
+  background: #f4f4f5;
+  color: #27272a;
+  border: 1px solid #a1a1aa;
   border-radius: 6px;
   padding: 0.4rem 0.6rem;
 }
@@ -43,7 +43,7 @@ button {
 }
 
 button:hover {
-  background: #262c37;
+  background: #ececee;
 }
 
 .list {
@@ -57,19 +57,19 @@ button:hover {
 
 .list li {
   padding: 0.5rem 0.75rem;
-  background: #14171d;
-  border: 1px solid #262a33;
+  background: #ffffff;
+  border: 1px solid #d4d4d8;
   border-radius: 8px;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
 }
 
 .table {
   width: 100%;
   border-collapse: collapse;
-  background: #14171d;
-  border: 1px solid #262a33;
+  background: #ffffff;
+  border: 1px solid #d4d4d8;
   border-radius: 8px;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
   overflow: hidden;
 }
 
@@ -77,5 +77,5 @@ button:hover {
 .table td {
   text-align: left;
   padding: 0.5rem 0.6rem;
-  border-bottom: 1px solid #262a33;
+  border-bottom: 1px solid #d4d4d8;
 }
