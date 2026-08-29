@@ -1,0 +1,53 @@
+.layout {
+  display: flex;
+  min-height: 100vh;
+  background: #0f1115;
+  color: #e6e8eb;
+}
+
+.sidebar {
+  width: 220px;
+  flex-shrink: 0;
+  background: #14171d;
+  border-right: 1px solid #262a33;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.brand {
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.sidebar nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.sidebar nav a {
+  color: #a8adb8;
+  text-decoration: none;
+  padding: 0.5rem 0.75rem;
+  border-radius: 6px;
+  font-size: 0.9rem;
+}
+
+.sidebar nav a:hover {
+  background: #1c2028;
+  color: #fff;
+}
+
+.sidebar nav a.active {
+  background: #2a3550;
+  color: #fff;
+}
+
+.content {
+  flex: 1;
+  padding: 1.5rem 2rem;
+  overflow-x: auto;
+}

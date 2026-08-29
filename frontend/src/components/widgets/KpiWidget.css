@@ -1,0 +1,25 @@
+.kpi-widget {
+  height: 220px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.kpi-title {
+  font-size: 0.85rem;
+  color: #8b93a3;
+}
+
+.kpi-value {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #e6e8eb;
+}
+
+.kpi-unit {
+  font-size: 1rem;
+  color: #8b93a3;
+  margin-left: 0.35rem;
+}
