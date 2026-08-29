@@ -17,6 +17,10 @@ Two pillars, plus a v2 3D view:
 - **3D View** — a dedicated top-level page listing the Gaussian-splat scenes
   from Process Views, for quickly jumping into the 3D live view.
 
+Every dashboard widget and process-view shape/marker carries a small
+**source badge** (Mock / OPC-UA / MQTT, with a live/waiting dot) so it's
+always clear which data source is behind a value.
+
 No authentication (single-user, local-dev tool). Everything runs locally via
 Docker Compose. Every component is open source.
 
@@ -39,7 +43,8 @@ widgets and process-view overlays update live.
 
 - **Backend**: FastAPI, SQLAlchemy 2 (async) + Alembic, asyncpg,
   [`asyncua`](https://github.com/FreeOpcUa/opcua-asyncio) (OPC-UA client),
-  [`aiomqtt`](https://github.com/empicano/aiomqtt) (MQTT client)
+  [`aiomqtt`](https://github.com/empicano/aiomqtt) (MQTT client), `psutil`
+  (admin process stats)
 - **Database**: PostgreSQL + [TimescaleDB](https://www.timescale.com/)
   (hypertable for time-series readings)
 - **Frontend**: React, Vite, TypeScript, [ECharts](https://echarts.apache.org/)
@@ -67,8 +72,9 @@ and `frontend`.
 - Backend API: http://localhost:8000 (docs at `/docs`)
 
 The backend seeds demo data on first run: three assets/tags (one per source
-type), a "Plant Overview" dashboard, and two process views (one canvas
-diagram, one imported-image diagram) — so the app is populated immediately.
+type), a "Plant Overview" dashboard, and three process views — one canvas
+diagram, one imported-image diagram, and one 3D Gaussian-splat scene — so
+the app is populated immediately.
 
 ## Configuring a tag's data source
 
@@ -82,6 +88,20 @@ Each tag's `source_config` depends on its `source_type`:
   (broker host/port default to the bundled Mosquitto instance)
 
 These can be set through the Assets & Tags page in the UI.
+
+## Admin monitoring
+
+Two extra pages — **System Monitor** and **Communication Monitor** — expose
+what's happening under the hood: backend process stats (CPU/memory/thread
+and asyncio-task counts, DB connectivity, WebSocket client count) and
+per-tag data-source status (running/error, message counts, freshness,
+subscriber counts, plus a live streaming log of raw MQTT/OPC-UA messages).
+
+They're hidden by default behind an **Admin mode** checkbox in the sidebar
+footer. This is a client-side visibility toggle only (persisted per-browser
+via localStorage) — since Indiviz has no authentication in v1, it does not
+restrict access, it just keeps these ops/debug pages out of the way during
+normal use.
 
 ## Development without Docker
 
@@ -113,19 +133,24 @@ backend/
   app/
     models/       SQLAlchemy models (Asset, Tag, TimeseriesReading, Dashboard,
                    Widget, Diagram, DiagramBinding)
-    schemas/       Pydantic request/response schemas
-    routers/       REST + WebSocket endpoints
+    schemas/       Pydantic request/response schemas (incl. admin/system stats)
+    routers/       REST + WebSocket endpoints (incl. admin.py)
     services/       Data-source runners (mock/opcua/mqtt) + ingestion + manager
+                    + stats.py (per-tag message/status counters)
     seed.py         Demo data
   alembic/          Migrations (incl. TimescaleDB hypertable setup)
   scripts/          OPC-UA simulator server, MQTT publisher
-  tests/            pytest suite (CRUD + mock ingestion path)
+  tests/            pytest suite (CRUD, mock ingestion path, admin endpoints)
 frontend/
   src/
     api/            REST client, TanStack Query hooks, types
-    hooks/           WebSocket live-tag subscription hook
-    components/      Layout, dashboard widgets
-    pages/           Dashboards, process views (canvas + imported), asset/tag admin
+    hooks/           WebSocket live-tag subscription + admin hooks
+                     (useBackendStatus, useLiveMessageFeed)
+    components/      Layout, dashboard widgets (incl. SourceBadge),
+                     splat/ (3D Gaussian-splat scene)
+    pages/           Dashboards, process views (canvas + imported + 3D splat),
+                     asset/tag admin, admin monitoring pages
+    store/           Zustand store (admin-mode toggle)
 infra/
   mosquitto/          Local Mosquitto broker config
 ```

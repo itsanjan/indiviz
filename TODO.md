@@ -1,13 +1,15 @@
-# Indiviz v1 — Build Plan
+# Indiviz — Build Plan
 
 Industrial visualization platform. Open-source stack only. Local dev via
 Docker Compose, no auth, no cloud deploy config.
 
-Status: v1 scaffold complete and fully validated, including a real
-`docker compose up --build` run. Verified live: mock/OPC-UA/MQTT tags all
-ingesting readings into TimescaleDB, the `/ws/tags` WebSocket streaming
-live values, seeded dashboard + both diagram modes present via the API, and
-asset CRUD through the REST API. Frontend serves at :5173, backend at :8000.
+Status: `v1` (scaffold + light theme/source badges/admin monitoring) and
+`v2` (3D Gaussian-splat process view) both tagged and fully validated,
+including real `docker compose up --build` runs. Verified live: mock/OPC-UA/
+MQTT tags all ingesting readings into TimescaleDB, the `/ws/tags` WebSocket
+streaming live values, all three process-view diagram modes present via the
+API, and asset CRUD through the REST API. Frontend serves at :5173, backend
+at :8000.
 
 Two real bugs were found and fixed during this run:
 - `app/seed.py` inserted `DiagramBinding` rows before `Tag` rows in the same
@@ -48,7 +50,7 @@ Two real bugs were found and fixed during this run:
 - [x] TimeseriesReading (tag_id, timestamp, value) — Timescale hypertable
 - [x] Dashboard (id, name, layout)
 - [x] Widget (id, dashboard_id, type, tag_ids, config)
-- [x] Diagram (id, name, mode: canvas|imported, background_asset_url,
+- [x] Diagram (id, name, mode: canvas|imported|splat, background_asset_url,
       canvas_data)
 - [x] DiagramBinding (diagram_id, shape_id, tag_id)
 
@@ -84,8 +86,9 @@ Two real bugs were found and fixed during this run:
   - [x] Imported-image mode (upload SVG/image, place tag-bound markers)
   - [x] Live view mode (read-only, real-time updating overlays)
 - [x] Basic component smoke tests (Vitest + Testing Library, 2/2 passing)
-- (No dedicated Zustand store ended up necessary — TanStack Query + local
-  component state covered v1's needs.)
+- [x] Zustand store (`store/adminStore.ts`) for the client-side admin-mode
+      toggle, persisted to localStorage — the one place it ended up genuinely
+      useful; everything else still runs on TanStack Query + local state.
 
 ## Infra
 
@@ -115,12 +118,53 @@ run, direct API/WebSocket checks, and clicking through the actual frontend in
 a browser (dashboards, both process-view diagram modes, and the full
 create-asset → create-tag → add-widget flow, all confirmed live-updating).
 
+## v1.1 — Light theme, source badges & admin monitoring
+
+UI polish plus a set of admin-only pages for seeing what's actually
+happening under the hood (which data source is behind a value, whether a
+tag is live or still waiting, basic process/broker health). Tagged as part
+of `v1`.
+
+- [x] Flipped the frontend from its original dark theme to a light theme to
+      match the design wireframes (`index.css`, `Layout`, widget and
+      process-view styles) — fixed two contrast bugs the flip exposed
+      (white-on-white active nav text, canvas/marker shapes blending into
+      the lightened canvas background)
+- [x] Sidebar branding: denim accent swatch + tagline ("See your plant,
+      live."), and a footer with a real backend-connectivity indicator
+      (`useBackendStatus`, polling `/api/health`) plus version/run-mode
+- [x] `SourceBadge` component — small pill showing a tag's `source_type`
+      (Mock/OPC-UA/MQTT) and a live/waiting dot — added to dashboard widget
+      cards, and via an `inline` variant to process-view canvas shapes and
+      imported-image markers
+- [x] Backend admin instrumentation (`app/services/stats.py`): per-tag
+      message counters and status, wired into the data-source manager and
+      the common ingest path; `ws_manager` gained connection/subscription
+      counts
+- [x] Two new endpoints, `/api/admin/system` (CPU/memory/threads/asyncio
+      task count via `psutil`, DB connectivity, WS client count) and
+      `/api/admin/sources` (per-tag + per-source-type status, message
+      counts, freshness, subscriber counts) — `backend/tests/test_admin.py`
+- [x] Two admin-only frontend pages, **System Monitor** and **Communication
+      Monitor**, gated behind a client-side "Admin mode" toggle
+      (`store/adminStore.ts`, Zustand + localStorage) — Indiviz has no auth
+      in v1, so this is a visibility toggle, not access control; the pages
+      also self-gate on direct URL access, not just the nav
+- [x] Live MQTT/OPC-UA message-feed panels on Communication Monitor
+      (`useLiveMessageFeed`) — a rolling log of raw messages (topic/node id
+      + value), reusing the existing `/ws/tags` broadcast, no backend
+      changes needed
+- [x] Verified live against the running Docker stack: real CPU/memory
+      numbers, real per-tag running/error status and message counts, both
+      live feeds streaming, admin toggle correctly gating both nav and page
+      content
+
 ## v2 — 3D Gaussian-splat device view
 
 Adds a third process-view mode: devices rendered as procedurally generated
 Gaussian splats (synthetic point clouds — no photogrammetry/capture pipeline
 involved) whose color and glow track each device's live tag value in real
-time. Baseline tag was `v0.0.1`.
+time. Baseline tag was `v1`.
 
 - [x] `DiagramMode` gains a `splat` value (model, schema, Postgres enum
       migration `0002_splat_diagram_mode.py`)
