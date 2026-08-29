@@ -60,11 +60,17 @@ button:hover {
   background: #14171d;
   border: 1px solid #262a33;
   border-radius: 8px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
 }
 
 .table {
   width: 100%;
   border-collapse: collapse;
+  background: #14171d;
+  border: 1px solid #262a33;
+  border-radius: 8px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+  overflow: hidden;
 }
 
 .table th,
